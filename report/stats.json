@@ -1,0 +1,102 @@
+{
+ "n_train": 27012,
+ "n_test": 6753,
+ "n_herbs": 805,
+ "n_syms": 390,
+ "n_inter": 175943,
+ "herbs_per_rec": [
+  6.51,
+  6,
+  1,
+  52
+ ],
+ "sym_train": {
+  "mean": 1.48,
+  "one": 0.7087,
+  "two": 0.185,
+  "three": 0.1064,
+  "max": 16
+ },
+ "sym_test": {
+  "mean": 1.57,
+  "one": 0.6557,
+  "two": 0.2061,
+  "three": 0.1382,
+  "max": 12
+ },
+ "n_combo_train": 4092,
+ "test_combo_seen": 0.8211,
+ "test_bands": {
+  "n0": 0.1789,
+  "n1": 0.0446,
+  "n23": 0.0419,
+  "n4": 0.7346
+ },
+ "n_combo_test": 1663,
+ "test_chief_unseen": 47,
+ "n_herbs_train": 675,
+ "test_only_herbs": 130,
+ "top_herbs": [
+  [
+   "甘草",
+   10151,
+   0.3758
+  ],
+  [
+   "当归",
+   5528,
+   0.2046
+  ],
+  [
+   "茯苓",
+   5463,
+   0.2022
+  ],
+  [
+   "人参",
+   5460,
+   0.2021
+  ],
+  [
+   "白术",
+   4018,
+   0.1487
+  ],
+  [
+   "黄芩",
+   3246,
+   0.1202
+  ],
+  [
+   "半夏",
+   3127,
+   0.1158
+  ],
+  [
+   "防风",
+   2918,
+   0.108
+  ]
+ ],
+ "herbs_freq_le2": 107,
+ "herbs_freq_le10": 229,
+ "n_distinct_rx": 21151,
+ "n_unique_recs": 11724,
+ "jaccard": {
+  "adjacent": 0.1349,
+  "dist5": 0.0877,
+  "random": 0.038
+ },
+ "novel": {
+  "n_val": 2701,
+  "n_novel": 1264,
+  "multi": 0.318,
+  "herbs_mean": 6.95,
+  "thin": 0.1582
+ },
+ "val_thin": 0.1251,
+ "train_thin": 0.1189,
+ "test_thin": 0.2046,
+ "syms_le60": 265,
+ "syms_train": 374
+}

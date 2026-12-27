@@ -1,0 +1,36 @@
+{
+ "bands": [
+  {
+   "model": "deep",
+   "wl": 0.0,
+   "tau": 0.05,
+   "wk": 1.5,
+   "K": 50,
+   "p3": true
+  },
+  {
+   "model": "deep",
+   "wl": 2.0,
+   "tau": 0.05,
+   "wk": 1.0,
+   "K": 50,
+   "p3": true
+  },
+  {
+   "model": "hybrid",
+   "wl": 0.0,
+   "tau": 0.05,
+   "wk": 2.0,
+   "K": 50,
+   "p3": true
+  },
+  {
+   "model": "hybrid_sd30",
+   "wl": 0.5,
+   "tau": 0.05,
+   "wk": 1.0,
+   "K": 100,
+   "p3": false
+  }
+ ]
+}

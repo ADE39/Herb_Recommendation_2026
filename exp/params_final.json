@@ -1,0 +1,32 @@
+{
+ "bands": [
+  {
+   "model": "mlp",
+   "wl": 1.0,
+   "tau": 0.05,
+   "wk": 1.5,
+   "knn": "K50_p3.0_idf1"
+  },
+  {
+   "model": "mlp",
+   "wl": 1.0,
+   "tau": 0.5,
+   "wk": 1.5,
+   "knn": "K50_p3.0_idf1"
+  },
+  {
+   "model": "symdrop30",
+   "wl": 2.0,
+   "tau": 5.0,
+   "wk": 1.0,
+   "knn": "K50_p2.0_idf1"
+  },
+  {
+   "model": "symdrop30",
+   "wl": 1.0,
+   "tau": 5.0,
+   "wk": 1.0,
+   "knn": "K100_p2.0_idf1"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "bands": [
+  {"model": "symdrop30", "wl": 4, "tau": 0.05, "wk": 0.5, "knn": "K50_p3.0_idf1"},
+  {"model": "symdrop30", "wl": 16, "tau": 0.05, "wk": 1.5, "knn": "K100_p2.0_idf1"},
+  {"model": "symdrop15", "wl": 8, "tau": 2.0, "wk": 0.5, "knn": "K100_p2.0_idf1"},
+  {"model": "mlp", "wl": 4, "tau": 2.0, "wk": 0.75, "knn": "K50_p2.0_idf1"}
+ ],
+ "comment": "seed2026/ratio0.1 分段调优结果 F1=0.25477; 段顺序: fallback, n=1, n=2-3, n>=4"
+}

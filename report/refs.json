@@ -1,0 +1,19 @@
+{
+ "order": ["zhang2014", "yao2018", "kdhr", "ptm2025", "lightgcn", "smgcn", "smrgat", "itemcf", "dropout", "sugiyama", "bge", "adam", "adamw"],
+ "items": {
+  "zhang2014": "ZHANG M L, ZHOU Z H. A review on multi-label learning algorithms[J]. IEEE Transactions on Knowledge and Data Engineering, 2014, 26(8): 1819-1837. DOI: 10.1109/TKDE.2013.39.",
+  "yao2018": "YAO L, ZHANG Y, WEI B, et al. A topic modeling approach for traditional Chinese medicine prescriptions[J]. IEEE Transactions on Knowledge and Data Engineering, 2018, 30(6): 1007-1021. DOI: 10.1109/TKDE.2017.2787158.",
+  "kdhr": "YANG Y, RAO Y L, YU M H, et al. Multi-layer information fusion based on graph convolutional network for knowledge-driven herb recommendation[J]. Neural Networks, 2022, 146: 1-10. DOI: 10.1016/j.neunet.2021.11.010.",
+  "ptm2025": "赵紫一, 丁长松. 融合多视图图对比学习的中医脑卒中个性化处方推荐模型[J]. 中医药导报, 2025, 31(4): 231-237. DOI: 10.13862/j.cn43-1446/r.2025.04.044.",
+  "lightgcn": "HE X N, DENG K, WANG X, et al. LightGCN: Simplifying and powering graph convolution network for recommendation[C]//Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '20). New York: ACM, 2020: 639-648. DOI: 10.1145/3397271.3401063.",
+  "smgcn": "JIN Y Y, ZHANG W, HE X N, et al. Syndrome-aware herb recommendation with multi-graph convolution network[C]//2020 IEEE 36th International Conference on Data Engineering (ICDE). Dallas: IEEE, 2020: 145-156. DOI: 10.1109/ICDE48307.2020.00020.",
+  "smrgat": "YANG X Y, DING C S. SMRGAT: A traditional Chinese herb recommendation model based on a multi-graph residual attention network and semantic knowledge fusion[J]. Journal of Ethnopharmacology, 2023, 315: 116693. DOI: 10.1016/j.jep.2023.116693.",
+  "itemcf": "HERLOCKER J L, KONSTAN J A, BORCHERS A, et al. An algorithmic framework for performing collaborative filtering[C]//Proceedings of the 22nd Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '99). New York: ACM, 1999: 230-237. DOI: 10.1145/312624.312682.",
+  "dropout": "SRIVASTAVA N, HINTON G, KRIZHEVSKY A, et al. Dropout: A simple way to prevent neural networks from overfitting[J]. Journal of Machine Learning Research, 2014, 15(56): 1929-1958.",
+  "sugiyama": "SUGIYAMA M, KRAULEDAT M, MÜLLER K R. Covariate shift adaptation by importance weighted cross validation[J]. Journal of Machine Learning Research, 2007, 8(35): 985-1005.",
+  "bge": "XIAO S, LIU Z, ZHANG P, et al. C-Pack: Packed resources for general Chinese embeddings[C]//Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '24). New York: ACM, 2024: 641-649. DOI: 10.1145/3626772.3657878.",
+  "adam": "KINGMA D P, BA J. Adam: A method for stochastic optimization[C]//3rd International Conference on Learning Representations (ICLR 2015). San Diego, 2015. arXiv:1412.6980.",
+  "adamw": "LOSHCHILOV I, HUTTER F. Decoupled weight decay regularization[C]//International Conference on Learning Representations (ICLR 2019). 2019. arXiv:1711.05101."
+ },
+ "published": [["LightGCN", 0.0945], ["SMGCN", 0.1529], ["MH_GAT", 0.1674], ["KDHR", 0.1770], ["SMRGAT", 0.2093], ["MVCL", 0.2283]]
+}

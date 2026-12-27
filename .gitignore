@@ -1,0 +1,26 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node
+report/build/node_modules/
+
+# Competition data, features & external data (not redistributed)
+data/
+features/
+external/
+
+# Experiment outputs, caches, logs & submission files
+result*/
+exp/cache/
+exp/*.log
+exp/ab/
+
+# Report build artifacts / Word lock files
+~$*.docx
+report/build/pass1.pdf
+report/build/_tmp_postfix.docx
+report/研究报告_预览.pdf
+中药处方推荐_研究报告.docx

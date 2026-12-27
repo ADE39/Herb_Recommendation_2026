@@ -1,0 +1,55 @@
+{
+ "base_score": 0.19118703960256372,
+ "base_file": "result_env_check/submission.csv",
+ "note": "每行一次提交; score由平台回显回填; 段3占测试集73.5%",
+ "runs": [
+  {
+   "tag": "b3_wk0",
+   "change": "段3(n>=4) 去掉近邻投票: wk 1.0 -> 0",
+   "question": "近邻信号在大组段是帮忙还是添乱",
+   "score": null
+  },
+  {
+   "tag": "b3_wl2",
+   "change": "段3(n>=4) 计数权重加倍: wl 1.0 -> 2.0",
+   "question": "测试集对查表计数的真实友好度(上)",
+   "score": null
+  },
+  {
+   "tag": "b3_wl0",
+   "change": "段3(n>=4) 去掉查表计数: wl 1.0 -> 0",
+   "question": "测试集对查表计数的真实友好度(下)",
+   "score": null
+  },
+  {
+   "tag": "b3_k50p2",
+   "change": "段3(n>=4) 换近邻: K100 -> K50(平方权重)",
+   "question": "近邻范围大小",
+   "score": null
+  },
+  {
+   "tag": "b3_mlp",
+   "change": "段3(n>=4) 换模型: symdrop30 -> mlp",
+   "question": "带症状屏蔽训练的模型是否真的更好",
+   "score": null
+  },
+  {
+   "tag": "b3_k200p2",
+   "change": "段3(n>=4) 换近邻: K100 -> K200",
+   "question": "近邻范围大小(更大)",
+   "score": null
+  },
+  {
+   "tag": "b3_tau005",
+   "change": "段3(n>=4) 收缩系数 tau 5 -> 0.05",
+   "question": "小组内计数权重是否该更快饱和",
+   "score": null
+  },
+  {
+   "tag": "b3_sd15",
+   "change": "段3(n>=4) 换模型: symdrop30 -> symdrop15",
+   "question": "症状屏蔽强度的中间档",
+   "score": null
+  }
+ ]
+}
