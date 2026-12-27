@@ -34,7 +34,8 @@ function cite(...keys) {
     font: { ascii: "Times New Roman", hAnsi: "Times New Roman" } });
 }
 
-const { P, PN, H1, H1top, H2, EQ, mr, msub, msup, mfrac, msum } = L;
+const { P, PK, PN, H1, H1top, H2, EQ, mr, msub, msup, mfrac, msum, sub } = L;
+const hsub = (s) => new TextRun({ text: s, size: 21, bold: true, subScript: true, color: "000000", font: L.FONT_BODY });
 const PAGE = { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1701, right: 1417, header: 850, footer: 992 } };
 const TITLE_CN = "基于症状的中药处方推荐";
 const HEADER_TEXT = "中药处方推荐算法竞赛 2026　研究报告";
@@ -49,11 +50,11 @@ const cover = L.buildCoverR5({
   subtitle: "中药处方推荐算法竞赛 2026　研究报告",
   meta: [
     { label: "课程", value: "Web搜索与推荐系统导论" },
-    { label: "学院", value: "【学院】" },
-    { label: "专业", value: "【专业】" },
-    { label: "姓名", value: "【姓名】" },
-    { label: "学号", value: "【学号】" },
-    { label: "指导教师", value: "【指导教师】" },
+    { label: "学院", value: "国家卓越工程师学院" },
+    { label: "专业", value: "软件工程" },
+    { label: "姓名", value: "董霁德" },
+    { label: "学号", value: "26126574" },
+    { label: "指导教师", value: "邬俊" },
   ],
   footer: "2026 年 12 月",
 });
@@ -63,13 +64,13 @@ const cover = L.buildCoverR5({
 // ======================================================================
 const abstractCN = [
   H1top("摘　要"),
-  P("中药处方推荐要求根据患者症状从候选药味中选出处方组成，是中医药领域的一类多标签推荐问题。本文以中药处方推荐算法竞赛 2026 的数据为对象（33,765 条处方记录、390 个症状、805 味候选药），研究其离线评测与建模方法。首先指出随机划分的本地验证会因近重复方子而严重虚高：同一方法在随机划分下得分 0.2548，平台实测只有 0.191。为此提出新方子评测协议，只在与所有同主症训练记录的处方 Jaccard 相似度均低于 0.5 的验证记录上计分；对四个差异很大的提交版本，平台分数与该协议的预测之差不超过 0.002。在此基础上给出症状编码器与分段检索融合的推荐方法：以症状 multi-hot 与名称向量均值为输入的多层感知机（训练时加入症状随机屏蔽，即 SymDropout）提供平滑的评分，再按症状组合在训练集中的出现次数分四段，与同组合药频计数、IDF 加权 Jaccard 近邻投票融合。该方法平台实测宏平均 F1@5 为 0.19185，较官方基线的 0.17427 提升 10.1%。留一预言机分析表明，仅凭症状输入，新方子的用药组成在很大程度上不可预测，单症状记录上模型的得分已经超过完美条件分布的留一估计。在协议下完成的 47 组实验（结构、集成、检索、训练重加权、大语言模型知识与外部知识图谱）都没有稳定超过该方法。结果说明，近重复样本普遍存在的推荐任务需要先校准离线评测协议，再比较模型。"),
+  P("中药处方推荐要求根据患者症状从候选药味中选出处方组成，是中医药领域的一类多标签推荐问题。本文以中药处方推荐算法竞赛 2026 的数据为对象（33,765 条处方记录、390 个症状、805 味候选药），研究其离线评测与建模方法。首先指出随机划分的本地验证会因近重复方子而严重虚高：同一方法在随机划分下得分 0.2548，平台实测仅 0.1912。为此提出新方子评测协议，只在与所有同主症训练记录的处方 Jaccard 相似度均低于 0.5 的验证记录上计分；对四个差异很大的提交版本，平台分数与该协议的预测之差不超过 0.002。在此基础上给出症状编码器与分段检索融合的推荐方法：以症状 multi-hot 与名称向量均值为输入的多层感知机（训练时加入症状随机屏蔽，即 SymDropout）提供平滑评分，再按症状组合在训练集中的出现次数分四段，与同组合药频计数、IDF 加权 Jaccard 近邻投票融合。该方法平台实测宏平均 F1@5 为 0.19185，较官方基线的 0.17427 提升 10.1%。留一预言机分析表明，仅凭症状输入，新方子的用药组成在很大程度上不可预测，单症状记录上模型的得分已经超过完美条件分布的留一估计。在协议下完成的 47 组实验（结构、集成、检索、训练重加权、大语言模型知识与外部知识图谱）均未能稳定超越该方法。研究表明，近重复样本普遍存在的推荐任务需要先校准离线评测协议，再比较模型。"),
   PN(L.b("关键词："), "中药处方推荐；多标签推荐；离线评测协议；近重复样本；SymDropout；检索融合"),
 ];
 
 const abstractEN = [
   H1top("Abstract"),
-  new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: L.LINE }, children: [new TextRun({ text: "Chinese herbal prescription recommendation, which selects the herbs of a formula according to a patient's symptoms, is a multi-label recommendation problem. Using the data of the Herb Prescription Recommendation Competition 2026 (33,765 prescription records, 390 symptoms and 805 candidate herbs), this report studies its offline evaluation and modelling. We first show that local validation with a random split is strongly optimistic because of near-duplicate prescriptions: the same method scores 0.2548 under a random split but only 0.191 on the competition platform. We therefore propose a novel-prescription protocol that scores only validation records whose prescriptions have a Jaccard similarity below 0.5 with every training record sharing the same chief symptom. For four substantially different submissions the platform score differs from the protocol's prediction by at most 0.002. On this basis we present a band-wise retrieval fusion method: a multi-layer perceptron over symptom multi-hot features and name-embedding averages, trained with symptom dropout (SymDropout), provides a smooth score, which is fused, in four frequency bands of the symptom combination, with the herb counts of the same combination and an IDF-weighted Jaccard nearest-neighbour vote. The method reaches a macro F1@5 of 0.19185 on the platform, 10.1% above the official baseline of 0.17427. A leave-one-out oracle analysis shows that the herb composition of a novel prescription is largely unpredictable from symptoms alone, and that on single-symptom records the model already exceeds the leave-one-out estimate of the perfect conditional distribution. None of 47 experiments (architecture, ensembling, retrieval, training re-weighting, large-language-model knowledge and an external knowledge graph) stably improves on the method. The results argue that recommendation tasks with pervasive near-duplicates require calibrating the offline protocol before models are compared.", size: 24, color: "000000", font: L.FONT_BODY })] }),
+  new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: L.LINE }, children: [new TextRun({ text: "Chinese herbal prescription recommendation, which selects the herbs of a formula according to a patient's symptoms, is a multi-label recommendation problem. Using the data of the Herb Prescription Recommendation Competition 2026 (33,765 prescription records, 390 symptoms and 805 candidate herbs), this report studies its offline evaluation and modelling. We first show that local validation with a random split is strongly optimistic because of near-duplicate prescriptions: the same method scores 0.2548 under a random split but only 0.1912 on the competition platform. We therefore propose a novel-prescription protocol that scores only validation records whose prescriptions have a Jaccard similarity below 0.5 with every training record sharing the same chief symptom. For four substantially different submissions the platform score differs from the protocol's prediction by at most 0.002. On this basis we present a band-wise retrieval fusion method: a multi-layer perceptron over symptom multi-hot features and name-embedding averages, trained with symptom dropout (SymDropout), provides a smooth score, which is fused, in four frequency bands of the symptom combination, with the herb counts of the same combination and an IDF-weighted Jaccard nearest-neighbour vote. The method reaches a macro F1@5 of 0.19185 on the platform, 10.1% above the official baseline of 0.17427. A leave-one-out oracle analysis shows that the herb composition of a novel prescription is largely unpredictable from symptoms alone, and that on single-symptom records the model already exceeds the leave-one-out estimate of the perfect conditional distribution. None of 47 experiments (architecture, ensembling, retrieval, training re-weighting, large-language-model knowledge and an external knowledge graph) consistently outperforms the method. The results argue that recommendation tasks with pervasive near-duplicates require calibrating the offline protocol before models are compared.", size: 24, color: "000000", font: L.FONT_BODY })] }),
   new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: L.LINE, before: 120 }, children: [
     new TextRun({ text: "Keywords: ", bold: true, size: 24, color: "000000", font: L.FONT_BODY }),
     new TextRun({ text: "Chinese herbal prescription recommendation; multi-label recommendation; offline evaluation protocol; near-duplicate samples; SymDropout; retrieval fusion", size: 24, color: "000000", font: L.FONT_BODY }),
@@ -90,7 +91,7 @@ const toc = [
 const ch1 = [
   H1("第一章 引言"),
   H2("1.1 研究背景与任务"),
-  P("中药处方是按配伍原则组成的一组药味，临床用药通常先辨症状、再定方药。处方推荐任务要求根据一条记录的症状集合，从候选药味中给出处方组成。与一般的推荐任务不同，这里没有用户身份，也没有历史交互：每条记录彼此独立，推荐只能依赖症状与药味之间的共现规律。它可以看作多标签推荐", cite("zhang2014"), "的一种特殊情形，“用户侧”的可用信息只有症状。",
+  P("中药处方是按配伍原则组成的一组药味，临床用药通常先辨症状、再定方药。处方推荐任务要求根据一条记录的症状集合，从候选药味中给出处方组成。与传统推荐任务不同，本任务不包含显式用户身份与历史交互序列：每条记录彼此独立，推荐只能依赖症状与药味之间的共现规律。它可以看作多标签推荐", cite("zhang2014"), "的一种特殊情形，“用户侧”的可用信息只有症状。",
     "设记录 u 的症状集合为 S(u)，真实处方为药味集合 G(u)。系统给出 5 味药的推荐列表，命中数为 h(u)，评价指标是按记录宏平均的 F1@5："),
   EQ([msub("F1@5", "u"), mr(" = "), mfrac([mr("2 h(u)")], [mr("5 + |G(u)|")])], "1-1"),
   P("其中真实处方不截断为 5 味药。本文使用的数据来自中药处方推荐算法竞赛 2026，共 33,765 条处方记录、390 个症状和 805 味候选药，按 8:2 划分为训练集（27,012 条，带用药标签）和测试集（6,753 条，只提供症状）。官方基线是一个双塔模型：症状侧与药味侧各以 ID 向量和名称向量的拼接为输入，经两层全连接网络得到 32 维向量，两侧向量以内积打分，用二元交叉熵训练 50 轮。该基线的平台实测 F1@5 为 0.17427。"),
@@ -151,7 +152,7 @@ const ch2 = [
     [["测试记录占比", "17.9%", "4.5%", "4.2%", "73.5%"]], [28, 18, 18, 18, 18]),
 
   H2("2.4 测试集构成分析"),
-  P("测试集只提供症状，但仅凭这些输入就能发现它不是训练集的随机抽样。图 2-2 给出了全体条数不少于 100 的症状中偏离最大的 16 个：若划分是逐条随机的，每个症状应有约 20% 的记录落在测试集；实际上有 14 个症状显著过度代表（标准分大于 4，随机划分下的期望个数约为 0.5），4 个显著代表不足。腹泻、疲乏、食欲不振有 71%～78% 的记录落在测试集，心悸、胸闷约为 60%；潮热、壮热等古典症状则只有 11%～15%。含过度代表症状的测试记录共 2,135 条（31.6%），其中多症状记录占 57.4%。"),
+  P("测试集只提供症状，但仅凭这些输入就能发现它不是训练集的随机抽样。首先，图 2-2 给出了全体条数不少于 100 的症状中偏离最大的 16 个：若划分是逐条随机的，每个症状应有约 20% 的记录落在测试集；实际上有 14 个症状显著过度代表（标准分大于 4，随机划分下的期望个数约为 0.5），4 个显著代表不足。腹泻、疲乏、食欲不振有 71%～78% 的记录落在测试集，心悸、胸闷约为 60%；潮热、壮热等古典症状则只有 11%～15%。含过度代表症状的测试记录共 2,135 条（31.6%），其中多症状记录占 57.4%。"),
   ...L.figure(FIG, "fig2-2_shift.png", "图 2-2　各症状的记录落在测试集的比例（括号内为训练条数/测试条数）", 520),
   P("其次，训练集中出现不超过 60 次的症状覆盖了 19.0% 的测试记录，而在训练集中这一比例只有 10.9%；多症状记录在测试集中占 34.4%，在训练集中占 29.1%。也就是说，测试集包含更多训练样例较少的症状和更多的多症状记录。"),
   P("再次，有 130 味药只在测试集中出现，占词表的 16.1%。在训练集自身结构上模拟逐条随机划分或 10～400 条的整块划分，验证集独有的药味只有 14～18 味，实际数目远高于此，说明有整章内容被划入测试集。另有 16 个症状只在测试集出现，但它们合计只涉及 22 条测试记录。"),
@@ -166,12 +167,12 @@ const ch3 = [
   H1("第三章 评测协议：新方子协议"),
   H2("3.1 随机划分的虚高"),
   P("竞赛初期采用随机划分做本地验证，得到的分数与平台分数相差很远。同一套方法：随机划分（留出 10%）的验证 F1@5 为 0.2548，后缀划分（留出最后 20%）为 0.2340，平台实测只有 0.19119。差值达到 0.06 以上，远大于任何模型改进可能带来的变化，这使得依据本地验证做出的模型选择失去意义。"),
-  P("原因在于 2.2 节描述的近重复方子。随机划出的验证记录，多数在训练部分有同主症、Jaccard 相似度不低于 0.5 的近重复方子，查表和近邻投票可以据此“背出答案”；而平台测试集不具备这种可背性。证据是：查表很重的版本在旧协议下预测 0.2277，平台实测只有 0.18701。"),
+  P("原因在于 2.2 节描述的近重复方子。随机划出的验证记录，多数在训练部分有同主症、Jaccard 相似度不低于 0.5 的近重复方子，查表和近邻投票可以据此直接记忆并复用训练处方（即“背出答案”）；而平台测试集不具备这种可背性。证据是：查表很重的版本在旧协议下预测 0.2277，平台实测只有 0.18701。"),
 
   H2("3.2 协议定义"),
-  P("记 T(u) 为训练集中主症与记录 u 相同的记录集合，n(u) 为 u 的症状组合在训练集中的出现次数。对验证记录 u，计算它的处方与 T(u) 中所有记录处方的最大 Jaccard 相似度："),
+  PK("记 T(u) 为训练集中主症与记录 u 相同的记录集合，n(u) 为 u 的症状组合在训练集中的出现次数。对验证记录 u，计算它的处方与 T(u) 中所有记录处方的最大 Jaccard 相似度："),
   EQ([msub("J", "u"), mr(" = "), msub("max", "v ∈ T(u)"), mfrac([mr("|G(u) ∩ G(v)|")], [mr("|G(u) ∪ G(v)|")])], "3-1"),
-  P("若 T(u) 为空，记 J(u) = −1。J(u) < 0.5 的验证记录称为新方子，协议只在新方子验证记录上计算 F1@5。"),
+  P("若 T(u) 为空，记 J", sub("u"), " = −1。J", sub("u"), " < 0.5 的验证记录称为新方子，协议只在新方子验证记录上计算 F1@5。"),
   P("本文使用两个划分。划分 A 从训练集中随机抽取 10% 作为验证集（随机种子 2026），得到 2,701 条验证记录，其中新方子 1,264 条（46.8%），平均含 6.95 味药，多症状记录占 31.8%（测试集为 34.4%）。划分 B 取训练集编号靠后的 20% 作为验证集，得到 3,440 条新方子。除非另有说明，第五章的实验在划分 A 上进行。"),
 
   H2("3.3 协议的有效性"),
@@ -201,27 +202,27 @@ const ch4 = [
   ...L.figure(FIG, "fig4-1_method.png", "图 4-1　推荐方法的结构", 585),
   EQ([mr("S(u) = M(u) + a(n(u)) · "), msub("w", "l"), mr(" · log(1 + C(u)) + "), msub("w", "k"), mr(" · log(1 + V(u))")], "4-1"),
   EQ([mr("a(n) = "), mfrac([mr("n")], [mr("n + τ")])], "4-2"),
-  P("其中 M(u) 是按频次段选用的编码器输出，C(u) 和 V(u) 分别是药频计数和近邻投票（均为 805 维向量），n(u) 是记录 u 的症状组合在训练集中的出现次数。分段权重 w_l、τ、w_k 以及近邻数 K 按表 4-1 取值：a(n) = n/(n + τ) 对计数做收缩，出现次数越少，计数项的权重越小。"),
+  P("其中 M(u) 是按频次段选用的编码器输出，C(u) 和 V(u) 分别是药频计数和近邻投票（均为 805 维向量），n(u) 是记录 u 的症状组合在训练集中的出现次数。分段权重 w", sub("l"), "、τ、w", sub("k"), " 以及近邻数 K 按表 4-1 取值：a(n) = n/(n + τ) 对计数做收缩，出现次数越少，计数项的权重越小。"),
 
   H2("4.2 症状编码器"),
   P("编码器的输入是 902 维向量，由 390 维的症状 multi-hot 与该记录所有症状名称向量（512 维，由 BGE 模型预先计算）的均值拼接而成。网络为两层前馈结构（1024 个和 512 个隐藏单元，GELU 激活，丢弃率分别为 0.3 和 0.2），输出 805 维 logit，对应 805 味候选药。训练使用二元交叉熵损失，优化器为 AdamW", cite("adam", "adamw"), "（学习率 0.001，权重衰减 0.00001），学习率按余弦调度衰减到 0.00001，批大小 256，固定训练 60 轮，不做早停或最佳模型选择。在协议下，这种直接从症状得到 805 维输出的结构，纯模型得 0.187 左右；而基线的双塔结构的协议预测为 0.179、平台实测为 0.174。"),
 
   H2("4.3 SymDropout"),
   P("数据中 70.9% 的记录只有一个症状，测试集有 17.9% 的记录的症状组合从未在训练集中出现。为了提高编码器对陌生症状组合的泛化能力，训练时在每个小批量内把 multi-hot 部分中取值为 1 的症状以概率 p 独立置零，名称向量均值保持不变，本文称之为 SymDropout。对单症状记录而言，被屏蔽后 multi-hot 部分全为 0，模型只能依靠名称向量的语义信息来预测用药，这相当于在“知道症状 ID”和“只知道症状含义”两种情形之间做数据增强。"),
-  P("最终方案训练两个编码器：mlp（p = 0）和 symdrop30（p = 0.3），前者用于 n ≤ 1 的两个频次段，后者用于 n ≥ 2 的两个频次段。在协议下，两者的纯模型分数相近（0.1869 与 0.1870，见表 5-2），按频次段分别使用并没有带来超出噪声的差异，保留这一设置主要是因为它在后缀划分上交叉验证时略优。"),
+  P("最终方案训练两个编码器：mlp（p = 0）和 symdrop30（p = 0.3），前者用于 n ≤ 1 的两个频次段，后者用于 n ≥ 2 的两个频次段。在协议下，两者的纯模型分数相近（0.1869 与 0.1870，见表 5-2），按频次段分别使用并没有带来超出噪声的差异；保留该分段双编码器设置，主要因其早先在后缀划分交叉验证中略占优势，且与线上已验证配置保持一致。"),
 
   H2("4.4 分段检索"),
-  P("药频计数来自训练集中症状组合完全相同的记录。记 Q(u) 为这样的记录集合，则"),
-  EQ([mr("C(u, i) = "), msum("v ∈ Q(u)", [mr("1[i ∈ G(v)]")]), mr(",　　"), msub("n", "u"), mr(" = |Q(u)|")], "4-3"),
-  P("近邻投票则在症状集合之间定义相似度。设 idf(s) 为症状 s 的逆文档频率（以训练记录为文档），两条记录的相似度是它们症状集合的 IDF 加权 Jaccard 相似度："),
+  PK("药频计数来自训练集中症状组合完全相同的记录。记 Q(u) 为这样的记录集合，则"),
+  EQ([mr("C(u, i) = "), msum("v ∈ Q(u)", [mr("1[i ∈ G(v)]")]), mr(",　　n(u) = |Q(u)|")], "4-3"),
+  PK("近邻投票则在症状集合之间定义相似度。设 idf(s) 为症状 s 的逆文档频率（以训练记录为文档），两条记录的相似度是它们症状集合的 IDF 加权 Jaccard 相似度："),
   EQ([mr("sim(u, v) = "), mfrac(
     [msum("s ∈ S(u) ∩ S(v)", [mr("idf(s)")])],
     [msum("s ∈ S(u)", [mr("idf(s)")]), mr(" + "), msum("s ∈ S(v)", [mr("idf(s)")]), mr(" − "), msum("s ∈ S(u) ∩ S(v)", [mr("idf(s)")])])], "4-4"),
-  P("候选近邻是与记录 u 至少共享一个症状的训练记录，按相似度取前 K 个组成近邻集合 N(u)，投票为"),
+  PK("候选近邻是与记录 u 至少共享一个症状的训练记录，按相似度取前 K 个组成近邻集合 N(u)，投票为"),
   EQ([mr("V(u, i) = "), msum("v ∈ N(u)", [msup("sim(u, v)", "p"), mr(" · 1[i ∈ G(v)]")])], "4-5"),
   P("指数 p 放大相似度的差异。C 与 V 都做 log(1 + ·) 变换后再进入式（4-1）。四个频次段的参数如表 4-1。n = 0 时计数项的系数为 0，评分完全由模型和近邻投票给出。"),
   ...L.table("表 4-1　四个频次段的融合参数",
-    ["频次段", "编码器", "w_l", "τ", "w_k", "K", "p", "测试记录占比"],
+    ["频次段", "编码器", ["w", hsub("l")], "τ", ["w", hsub("k")], "K", "p", "测试记录占比"],
     [
       ["n = 0", "mlp", "1.0", "0.05", "1.5", "50", "3.0", "17.9%"],
       ["n = 1", "mlp", "1.0", "0.5", "1.5", "50", "3.0", "4.5%"],
@@ -254,9 +255,9 @@ const ch5 = [
       ["本方案", "种子（mlp 7，symdrop30 21）", "0.19185"],
     ], [24, 50, 26]),
 
-  H2("5.3 消融"),
-  P("表 5-2 在划分 A 上拆开各分量的贡献。单独的编码器得 0.187 左右；在 symdrop30 编码器上加检索项得 0.1894，比纯模型高约 0.002。查表计数与近邻投票单独加入时各只提高 0.0004～0.0005，两者同时加入时提高 0.0018，说明两种检索信号是互补的。按频次段更换编码器、把检索项整体缩放到 0.75 倍或 1.25 倍，差异都不超过 0.001，在噪声范围内。28 个配置的集成模型单独得 0.1909，加入检索项后为 0.1897，与线上配置持平；按测试集构成加权后，三者的差距都在 0.0003 以内。"),
-  ...L.table("表 5-2　消融（划分 A 新方子协议，4 组种子的均值 ± 标准差）",
+  H2("5.3 消融实验"),
+  P("表 5-2 在划分 A 上拆开各分量的贡献。单独的编码器得 0.187 左右；在 symdrop30 编码器上加检索项得 0.1894，比纯模型高约 0.002。查表计数与近邻投票单独加入时各只提高 0.0004～0.0005，两者同时加入时提高 0.0018，说明两种检索信号是互补的。按频次段更换编码器、把检索项整体缩放到 0.75 倍或 1.25 倍，差异都不超过 0.001，在噪声范围内。28 个配置的集成模型单独得 0.1909，加入检索项后为 0.1897，与线上配置持平；按测试集构成加权后，三者的差距均不超过 0.0002。"),
+  ...L.table("表 5-2　消融实验（划分 A 新方子协议，4 组种子的均值 ± 标准差）",
     ["配置", "新方子 F1@5", "按测试集构成加权"],
     [
       ["纯 mlp 编码器（SymDropout = 0）", "0.1869 ± 0.0014", "0.1878 ± 0.0013"],
@@ -269,10 +270,10 @@ const ch5 = [
       ["线上配置，检索项 × 0.75", "0.1896 ± 0.0006", "0.1905 ± 0.0007"],
       ["线上配置，检索项 × 1.25", "0.1888 ± 0.0015", "0.1900 ± 0.0013"],
       ["28 配置集成（z 分数平均）", "0.1909", "0.1900"],
-      ["28 配置集成 + 检索项", "0.1897", "0.1903"],
+      ["28 配置集成 + 检索项", "0.1897", "0.1902"],
     ], [52, 24, 24], [0]),
 
-  H2("5.4 结构与正则扫描"),
+  H2("5.4 模型结构与正则化超参扫描"),
   P("图 5-1 汇总了 28 个结构与正则配置的单编码器在划分 A 上的纯模型分数，配置覆盖隐藏层宽度与深度、丢弃率、归一化方式、权重衰减、训练轮数、学习率、SymDropout 概率、输入组成（只用 multi-hot 或只用名称向量）和损失函数。28 个配置的纯模型分数在 0.166～0.190 之间（均值 0.186，标准差 0.005）：多数配置集中在基准配置（0.1877）附近，少数明显偏低，例如输出层前加 8 维瓶颈（0.1660）、批归一化（0.1817）和 softmax 损失（0.1792）。最好的单个配置（只用 multi-hot 输入，0.1898）比基准配置高 0.002，但给它加上检索项后（0.1898）并不比基准配置加检索项（0.1901）更好。在 28 个配置中挑选最大值所带来的提升与 4 组种子的波动（标准差 0.0008）处于同一量级，属于选择效应。"),
   ...L.figure(FIG, "fig5-1_band.png", "图 5-1　28 个配置的单模型分数与线上配置、集成和平台实测的对照", 520),
 
@@ -280,11 +281,11 @@ const ch5 = [
   P("线上配方固定 60 轮、不做早停，随机种子会影响最终模型。4 组种子在划分 A 上得到的线上配置分数为 0.1886、0.1887、0.1890 和 0.1904，单个种子的分数在均值上下约 ±0.001 波动。不同种子的推荐列表高度相似（平均重叠 4.8/5），因此把它们平均没有增益：4 对编码器平均后再分段融合得 0.18921，单个成员对的均值为 0.18916，配对标准误为 0.0005。平台实测的两个种子版本为 0.19119 和 0.19185，差值同样落在这一波动范围内。"),
   P("更大规模的集成也没有稳定的帮助。28 个配置的集成在纯模型上得 0.1909，比最好的单个配置（0.1898）只高 0.001，加入检索项后为 0.1897，与线上配置（0.1892 ± 0.0008）持平；按测试集构成加权后，集成的纯模型、集成加检索项和线上配置分别为 0.1900、0.1902 和 0.1902。平台上提交的 5 模型集成版比单模型低 0.005。"),
 
-  H2("5.6 训练数据与输入"),
+  H2("5.6 训练数据策略与输入特征"),
   P("针对训练数据的几项调整都是负结果。只用无近重复的记录训练、按先验偏移调整、对计数做 F1 加权，都没有提高分数。按照测试集构成做重要性加权训练（用逻辑回归判别训练记录与测试记录，按几率比给训练样本加权，并与同一代码路径下权重全为 1 的对照组配对比较），增益只有 0.0003～0.0005。这说明测试集的构成偏移属于协变量偏移，对拟合充分的模型影响很小。"),
   P("输入方面，只用主症或在推理时屏蔽次要症状会下降 0.006～0.036，次要症状是有效信息；只用 multi-hot 与只用名称向量的分数持平。"),
 
-  H2("5.7 药侧结构"),
+  H2("5.7 药侧表示结构"),
   P("基线的双塔结构把药味表示为独立塔的输出，评分是两侧向量的内积。本文把塔的维度从 32 放大到 64 和 128，在协议下得 0.186～0.191，与多层感知机持平；同时 3.3 节指出协议对这类模型偏乐观约 0.005，官方基线的平台分 0.17427 也明显低于多层感知机。在本任务中药味数量只有 805，为每味药学习独立的输出权重比低维的内积匹配更合适。"),
 
   H2("5.8 负结果汇总"),
@@ -292,7 +293,7 @@ const ch5 = [
   ...L.table("表 5-3　新方子协议下的主要负结果",
     ["方向", "实验", "结果"],
     [
-      ["查表与近邻", "去重计数、重调权重、只用无近重复记录计数", "纯模型上叠加任意近邻下降 0.002～0.011；在划分 A 上重调的权重不能迁移到划分 B"],
+      ["查表与近邻", "去重计数、重调权重、只用无近重复记录计数", "去重/无近重复计数或单纯放大近邻权重下降 0.002～0.011；在划分 A 上重调的权重不能迁移到划分 B"],
       ["训练数据", "只用无近重复记录训练、先验偏移、F1 加权计数", "均为负"],
       ["输入", "只用主症、推理时屏蔽次要症状", "下降 0.006～0.036"],
       ["结构与正则", "28 个配置扫描", "最优单配置高 0.002，加检索项后优势消失，属于选择效应"],
@@ -326,7 +327,7 @@ const ch6 = [
   ...L.figure(FIG, "fig5-2_ceiling.png", "图 6-1　留一预言机与本方案模型：（a）无近重复记录总体上的各类预测器；（b）分单症状与多症状记录", 540),
   P("模型在两类记录上都高于留一预言机，单症状记录高出约 0.01，多症状记录高出约 0.03。需要说明，预言机是用有限样本对边际分布的估计，会低估真正的贝叶斯最优值，因此这个差距并不意味着模型已经超过理论上限；但它说明模型通过跨症状共享信息（名称向量的语义相似性、次要症状）得到的改进已经相当充分，单靠更好地利用症状输入，剩余空间很小。"),
 
-  H2("6.3 含义"),
+  H2("6.3 结果启示"),
   P("这一结果解释了为什么各种模型改进都停留在 0.19 附近。测试集约三分之二是单症状记录，只给一个症状时处方的组成基本不可预测：甘草出现在 37.6% 的处方里，其余药味高度分散。模型在单症状记录上的得分 0.176～0.179，已经处于该类记录上界估计（0.169）的附近甚至之上；多症状记录虽然还有可见的差距，但只占三分之一，对总分的贡献有限。要想明显超过 0.19，需要症状之外的信息来源，第七章考察了其中几种。"),
 ];
 
@@ -351,7 +352,7 @@ const ch7 = [
   P("检验方法是以平台最高分的提交为底稿，只把含现代适应症、且症状组合在测试集中出现不少于 2 次的 692 条记录（占测试集的 10.2%）替换为按标准方开出的 5 味药，其余 6,061 条不变。若该层确为标准方，分数应大幅上升。平台实测为 0.19080，比底稿的 0.19185 低 0.00105；折算到被替换的记录上，按标准方开方比模型推荐平均每条低 0.010。假设被证伪：这一层处方的用药同样不具有标准方的可预测性。"),
 
   H2("7.3 外部知识图谱"),
-  P("外部知识中唯一可以直接使用的是公开的中药知识图谱（与该数据集同源的 KDHR 仓库中的药侧部分，不含任何处方和标签），包含每味药的功效与主治短语（2,347 种）、性味（50 种）和归经（12 种）。按药名可以对齐到本文词表中的 764 味药（805 味中的 644 味训练集药味和 120 味测试独有药味）。对训练集中出现过的药，模型的 805 维输出层已经逐味学过用药规律，知识图谱理论上看不出还能提供什么新信息；它唯一不可替代的用途是冷启动药味，即 130 味测试独有的药。"),
+  P("外部知识中唯一可以直接使用的是公开的中药知识图谱（与该数据集同源的 KDHR 仓库中的药侧部分，不含任何处方和标签），包含每味药的功效与主治短语（2,347 种）、性味（50 种）和归经（12 种）。按药名可以对齐到本文词表中的 764 味药（805 味中的 644 味训练集药味和 120 味测试独有药味）。对训练集中出现过的药，模型的 805 维输出层已经逐味学过用药规律，知识图谱理论上难以提供超出训练标签统计的新增信息；它唯一不可替代的用途是冷启动药味，即 130 味测试独有的药。"),
   P("为此在划分 A 上设计了四种用法，结果见表 7-2。前两种针对全部药味：沿功效相似的药传播分数会使分数下降；把功效的截断奇异值分解、性味和归经作为固定的药侧特征，让输出层通过它们产生一部分 logit，得 0.18876，而用同样形状的高斯随机特征做对照得 0.18864，两者的差别来自多出来的参数，而不是知识。"),
   ...L.table("表 7-2　外部知识图谱的四种用法（划分 A 新方子协议）",
     ["用法", "结果"],
@@ -384,11 +385,11 @@ const ch9 = [
   H1("第九章 结论"),
   H2("9.1 主要结论"),
   P("本文围绕基于症状的中药处方推荐，得到以下结论。第一，近重复方子会使随机划分的本地验证虚高约 0.06，新方子协议能够把本地评估校准到平台分数 ±0.002 以内，并且结论与划分方式无关；在近重复样本普遍存在的推荐数据上，先校准评测协议是比较模型的前提。第二，以症状 multi-hot 和名称向量为输入的多层感知机配合 SymDropout，再与同组合药频计数、IDF 加权 Jaccard 近邻投票按频次段融合，平台实测 F1@5 为 0.19185，比官方基线高 10.1%，其中检索项的贡献约为 0.002，两种检索信号互补。第三，仅凭症状输入，新方子的用药组成在很大程度上不可预测：单症状记录上模型已处于完美条件分布的留一估计附近，结构、集成、检索、加权训练、大语言模型知识和外部知识图谱等 47 组对照实验都没有稳定超过当前方法。"),
-  H2("9.2 贡献"),
-  P("本文的贡献主要在于评测方法而不是模型结构：提出了可复现、与平台吻合的新方子协议；用只用测试输入的构成分析和留一预言机给出了任务的可达上界；并以带对照组的方式记录了大量负结果，为该数据上的后续工作划定了范围。全部代码、实验脚本和报告中的统计与图表脚本均可复现（见附录）。"),
-  H2("9.3 局限"),
+  H2("9.2 主要贡献"),
+  P("本文的贡献主要在于评测方法而不是模型结构：提出了可复现、与平台吻合的新方子协议；基于仅依赖测试输入的构成分析与留一预言机给出了任务的可达上界；并以带对照组的方式记录了大量负结果，为该数据上的后续工作划定了范围。全部代码、实验脚本和报告中的统计与图表脚本均可复现（见附录）。"),
+  H2("9.3 研究局限"),
   P("本文的结论只在一个数据集上得到验证。留一预言机是对理论上限的有限样本估计，只能说明剩余空间很小，不能给出精确的上界。平台提交次数有限，部分判断（例如 5 模型集成版的得失）只基于一次平台实测。新方子协议在划分 A 上的 4 组种子均值为 0.1892，而平台实测为 0.1912 和 0.1919，两者之间仍有 0.002～0.003 的差距，说明协议对划分和种子仍有一定的敏感性。此外，本文没有使用其他来源的处方数据，外部知识只考察了知识图谱和大语言模型两类。"),
-  H2("9.4 展望"),
+  H2("9.4 未来展望"),
   P("后续工作可以从三个方向展开。其一，把新方子协议推广为近重复样本普遍存在时的通用评估流程，在划分阶段就按处方相似度去重，并给出协议误差的估计。其二，测试集中整章划入的内容（130 味测试独有药、过度代表的症状）提示可以研究跨章节的迁移问题，例如以章节为单位做留一验证。其三，在允许使用更多处方数据的场景下，检验更大规模的语料能否缓解单症状记录的不可预测性。"),
 ];
 
@@ -407,11 +408,11 @@ const references = [
 // 附录
 // ======================================================================
 const cmd = (text) => new Paragraph({ spacing: { line: L.LINE, before: 0, after: 0 }, indent: { left: 480 },
-  children: [new TextRun({ text, size: 21, color: "000000", font: L.FONT_MONO })] });
+  children: [new TextRun({ text, size: 19, color: "000000", font: L.FONT_MONO })] });
 
 const appendix = [
   H1top("附录 A　复现步骤"),
-  P("全部实验在 CPU 上完成，依赖环境为 Python 3.12 与 requirements.txt 列出的库。固定随机种子后结果可以逐位复现。代码与实验脚本以开源项目形式共享，仓库地址为【GitHub 仓库链接】。"),
+  P("全部实验在 CPU 上完成，依赖环境为 Python 3.12 与 requirements.txt 列出的库。固定随机种子后结果可以逐位复现。代码与实验脚本以开源项目形式共享，仓库地址为 https://github.com/ADE39/Herb_Recommendation_2026。"),
   P("（1）生成提交文件。在项目根目录运行下面的命令，约 20 分钟，生成 result_solution/submission.csv，对应平台分数 0.19119："),
   cmd("python solution.py"),
   P("最终提交的版本只是编码器的随机种子不同（mlp 为 7，symdrop30 为 21），对应平台分数 0.19185："),

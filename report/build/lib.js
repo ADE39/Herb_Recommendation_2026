@@ -28,10 +28,18 @@ try {
 // ---------- 文本 ----------
 const tx = (text, extra = {}) => new TextRun({ text, size: 24, font: FONT_BODY, color: "000000", ...extra });
 const b = (text, extra = {}) => tx(text, { bold: true, ...extra });
+const sub = (text, extra = {}) => tx(text, { subScript: true, ...extra });
 
 function P(...parts) {
   return new Paragraph({
     alignment: AlignmentType.JUSTIFIED, indent: { firstLine: 480 },
+    spacing: { line: LINE, before: 0, after: 0 }, children: flatten(parts),
+  });
+}
+// 与下一段(如公式)保持同页的正文段
+function PK(...parts) {
+  return new Paragraph({
+    alignment: AlignmentType.JUSTIFIED, indent: { firstLine: 480 }, keepNext: true,
     spacing: { line: LINE, before: 0, after: 0 }, children: flatten(parts),
   });
 }
@@ -91,13 +99,18 @@ function figure(figDir, file, cap, widthPx) {
 
 function cell(text, width, opts = {}) {
   const align = opts.align || AlignmentType.CENTER;
+  const runs = Array.isArray(text)
+    ? text.map((item) => (typeof item === "string"
+        ? new TextRun({ text: item, size: 21, bold: !!opts.header, color: "000000", font: FONT_BODY })
+        : item))
+    : [new TextRun({ text: String(text), size: 21, bold: !!opts.header, color: "000000", font: FONT_BODY })];
   return new TableCell({
     width: { size: width, type: WidthType.PERCENTAGE },
     borders: opts.header ? { top: NB, left: NB, right: NB, bottom: { style: BorderStyle.SINGLE, size: 4, color: "000000" } } : undefined,
     margins: { top: 50, bottom: 50, left: 100, right: 100 },
     shading: opts.header ? { type: ShadingType.CLEAR, fill: "FFFFFF" } : undefined,
     children: [new Paragraph({ alignment: align, spacing: { line: opts.line || LINE, before: 0, after: 0 },
-      children: [new TextRun({ text: String(text), size: 21, bold: !!opts.header, color: "000000", font: FONT_BODY })] })],
+      children: runs })],
   });
 }
 
@@ -258,6 +271,6 @@ function buildCoverR5(config) {
 
 module.exports = {
   FONT_BODY, FONT_HEAD, FONT_MONO, LINE, TEXT_W,
-  tx, b, P, PN, H1, H1top, H2, H3, caption, figure, table, EQ, mr, msub, msup, mfrac, msum,
+  tx, b, sub, P, PK, PN, H1, H1top, H2, H3, caption, figure, table, EQ, mr, msub, msup, mfrac, msum,
   makeHeader, makeFooter, buildCoverR5,
 };

@@ -86,10 +86,12 @@ pct = [100 * c / (a + c) for _, a, c in items]
 cols = [BROWN if it in over else GREEN for it in items]
 bars = ax.barh([n for n, _, _ in items], pct, color=cols, height=0.62)
 ax.set_ylim(-0.6, len(items) + 0.5)
-ax.axvline(20, color="#222222", ls="--", lw=1)
-ax.text(20.8, len(items) - 0.05, "逐条随机划分的期望值 20%", fontsize=8.5, va="center")
+ax.axvline(20, color="#222222", ls="--", lw=1, zorder=1)
+ax.text(20.8, len(items) - 0.05, "逐条随机划分的期望值 20%", fontsize=8.5, va="center", zorder=4)
 for b, v, (_, a, c) in zip(bars, pct, items):
-    ax.text(v + 0.8, b.get_y() + b.get_height() / 2, "%.1f%%  (%d/%d)" % (v, a, c), va="center", fontsize=8)
+    ax.text(v + 0.8, b.get_y() + b.get_height() / 2, "%.1f%%  (%d/%d)" % (v, a, c),
+            va="center", fontsize=8, zorder=4,
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=0.6))
 ax.set_xlim(0, 100)
 ax.set_xlabel("该症状的记录落在测试集的比例（括号内：训练条数/测试条数）")
 ax.set_title("全体条数 ≥100 的症状中偏离最大的 16 个（棕：过度代表，绿：代表不足）", fontsize=9.5)
